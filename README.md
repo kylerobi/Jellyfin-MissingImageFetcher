@@ -7,10 +7,10 @@ screen grabber, …) to fetch one. It never replaces images or metadata you alre
 ## Install (recommended: from the plugin repository)
 
 1. Dashboard → **Plugins** → **Repositories** (on older versions: Plugins → Repositories tab) → **+**
-2. Name: `Missing Primary Images`
+2. Name: `kylerobi plugins`
    Repository URL:
    ```
-   https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-missing-primary-images/main/manifest.json
+   https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json
    ```
 3. Go to **Catalog**, find **Missing Primary Images** (under Metadata) and install it.
 4. Restart Jellyfin.
@@ -23,6 +23,8 @@ Jellyfin picks the right build automatically:
 | `MissingPrimaryImages_10.11.0.0_jellyfin-10.11.zip` (plugin version 10.11.0.0) | 10.11.x |
 
 Updates published to the repository show up in the dashboard like any other plugin.
+
+This one repository lists all of my Jellyfin plugins, so you only add it once. If you already added this plugin's own repository (`https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-missing-primary-images/main/manifest.json`), it still works, but remove it after adding the shared one so the plugin isn't listed twice.
 
 ### Manual install
 
