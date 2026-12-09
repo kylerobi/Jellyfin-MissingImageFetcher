@@ -7,7 +7,7 @@ screen grabber, …) to fetch one. It never replaces images or metadata you alre
 ## Install (recommended: from the plugin repository)
 
 1. Dashboard → **Plugins** → **Repositories** (on older versions: Plugins → Repositories tab) → **+**
-2. Name: `kylerobi plugins`
+2. Name: `KyleRobi`
    Repository URL:
    ```
    https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json
