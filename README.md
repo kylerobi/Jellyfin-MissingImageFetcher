@@ -74,5 +74,9 @@ Requires the .NET 10 SDK (it also builds the .NET 9 target) and `zip`.
 ./build.sh
 ```
 
-This builds both zips into `dist/` and rewrites `manifest.json` with their checksums.
-For a new release, bump the versions and changelog at the top of `build.sh`, run it, and push.
+This builds both zips into `dist/` and adds them to `manifest.json` with their checksums.
+`RELEASE_NUMBER=1 CHANGELOG="..." ./build.sh` builds 12.0.0.1 and 10.11.0.1 instead.
+
+Releases are published from GitHub: **Actions → Publish release → Run workflow** on `main`, with the release
+number (1 for 12.0.0.1 / 10.11.0.1) and a one-line changelog. The workflow runs `build.sh`, commits the zips
+and `manifest.json` to `main`, checks the downloads, and creates the `v12.0.0.N` tag and release.

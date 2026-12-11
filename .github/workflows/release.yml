@@ -1,0 +1,129 @@
+name: Publish release
+
+# Actions -> Publish release -> Run workflow on main, with a release number and a changelog line, publishes a
+# production release. Release number 1 builds 12.0.0.1 (Jellyfin 12) and 10.11.0.1 (Jellyfin 10.11) with build.sh,
+# commits the zips in dist/ and manifest.json to main (Jellyfin downloads the zips from there), checks the
+# downloads, then creates the v12.0.0.1 tag and GitHub release with both zips.
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Release number N: builds 12.0.0.N and 10.11.0.N (e.g. 1)"
+        required: true
+      changelog:
+        description: "Changelog shown in Jellyfin's plugin catalog (one line)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commits dist/ and manifest.json, creates the tag and release
+    env:
+      RELEASE_NUMBER: ${{ inputs.release_version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Only from main, only a whole number, never a version that already exists, and only from the latest commit
+      # on main (a release built before the latest merge would ship without it).
+      - name: Check the release
+        id: check
+        shell: bash
+        env:
+          REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$REF" != refs/heads/main ]]; then
+            echo "::error::Run the release from main, not $REF."
+            exit 1
+          fi
+          if [[ ! "$RELEASE_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Release number must be a whole number such as 1 (for 12.0.0.1), got: $RELEASE_NUMBER"
+            exit 1
+          fi
+          tag="v12.0.0.$RELEASE_NUMBER"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::$tag already exists. A release's version can't be reused; pick the next one."
+            exit 1
+          fi
+          if [[ "$(git rev-parse HEAD)" != "$RUN_SHA" ]]; then
+            echo "::error::main moved on since this run started. Run the release again."
+            exit 1
+          fi
+          # Jellyfin offers the highest version for each server, so each build must be newer than its line's
+          # versions in manifest.json.
+          python3 -I - "$RELEASE_NUMBER" <<'PY'
+          import json, sys
+          n = int(sys.argv[1])
+          for pkg in json.load(open("manifest.json")):
+              for v in pkg.get("versions", []):
+                  parts = [int(x) for x in v["version"].split(".")]
+                  if parts[:3] in ([12, 0, 0], [10, 11, 0]) and parts[3] >= n:
+                      sys.exit(f"::error::manifest.json already has {v['version']}; pick a higher release number.")
+          PY
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: "10.0.x"   # also builds the net9.0 (Jellyfin 10.11) line
+
+      - name: Build
+        env:
+          CHANGELOG: ${{ inputs.changelog }}
+          BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/dist
+        run: ./build.sh
+
+      - name: Commit the zips and manifest.json to main
+        shell: bash
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json dist/
+          git commit -m "Release ${TAG#v} (and 10.11.0.${RELEASE_NUMBER})"
+          git push origin HEAD:main
+          echo "RELEASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      # Make sure every download Jellyfin is now told about is really there and matches the build.
+      - name: Check the downloads
+        shell: bash
+        run: |
+          python3 -I - "$RELEASE_NUMBER" > urls.txt <<'PY'
+          import json, sys
+          n = sys.argv[1]
+          for pkg in json.load(open("manifest.json")):
+              for v in pkg["versions"]:
+                  if v["version"] in (f"12.0.0.{n}", f"10.11.0.{n}"):
+                      print(v["sourceUrl"], v["checksum"])
+          PY
+          [[ "$(wc -l < urls.txt)" == 2 ]] || { echo "::error::Expected 2 new versions in manifest.json"; exit 1; }
+          while read -r url md5; do
+            curl -fsSL --retry 10 --retry-delay 6 --retry-all-errors -o published.zip "$url"
+            got="$(md5sum published.zip | cut -d' ' -f1)"
+            if [[ "$got" != "$md5" ]]; then
+              echo "::error::$url has md5 $got, manifest.json says $md5."
+              exit 1
+            fi
+            echo "OK $url"
+          done < urls.txt
+          rm -f published.zip urls.txt
+
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: ${{ steps.check.outputs.tag }}
+          target_commitish: ${{ env.RELEASE_SHA }}
+          body: ${{ inputs.changelog }}
+          files: |
+            dist/MissingPrimaryImages_12.0.0.${{ inputs.release_version }}_jellyfin-12.zip
+            dist/MissingPrimaryImages_10.11.0.${{ inputs.release_version }}_jellyfin-10.11.zip
