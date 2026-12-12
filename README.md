@@ -4,6 +4,12 @@ Scans your libraries for items that have **no Primary image** (poster / cover / 
 and asks Jellyfin's own image providers (TMDb, TVDb, MusicBrainz/AudioDB, embedded artwork,
 screen grabber, …) to fetch one. It never replaces images or metadata you already have.
 
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="720" alt="The plugin's settings page: item types to check, whether to fill in missing metadata, skip locked items, dry run, retry days, items per run and the pause between items">
+</p>
+
+<p align="center"><sub>Screenshots are from a stock Jellyfin 12.4 web client with no custom CSS.</sub></p>
+
 ## Install (recommended: from the plugin repository)
 
 1. Dashboard → **Plugins** → **Repositories** (on older versions: Plugins → Repositories tab) → **+**
