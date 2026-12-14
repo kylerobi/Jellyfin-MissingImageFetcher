@@ -9,7 +9,7 @@
     "versions": [
       {
         "version": "12.0.0.0",
-        "changelog": "Initial release",
+        "changelog": "First release for Jellyfin 12: finds items with no Primary image and asks Jellyfin's image providers to fetch one. Existing images are never replaced.",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-missing-primary-images/main/dist/MissingPrimaryImages_12.0.0.0_jellyfin-12.zip",
         "checksum": "15756310eec40729d537fa17bf825933",
@@ -17,7 +17,7 @@
       },
       {
         "version": "10.11.0.0",
-        "changelog": "Initial release",
+        "changelog": "First release for Jellyfin 10.11: finds items with no Primary image and asks Jellyfin's image providers to fetch one. Existing images are never replaced.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-missing-primary-images/main/dist/MissingPrimaryImages_10.11.0.0_jellyfin-10.11.zip",
         "checksum": "dc880a15551447f3702a176abc482887",
