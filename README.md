@@ -99,3 +99,7 @@ This builds both zips into `dist/` and adds them to `manifest.json` with their c
 Releases are published from GitHub: **Actions → Publish release → Run workflow** on `main`, with the release
 number (1 for 12.0.0.1 / 10.11.0.1) and a one-line changelog. The workflow runs `build.sh`, commits the zips
 and `manifest.json` to `main`, checks the downloads, and creates the `v12.0.0.N` tag and release.
+
+## License
+
+[GPL-3.0](LICENSE)
