@@ -72,6 +72,19 @@ Tip: turn on **Dry run** first to see what it would touch.
 Images come only from the providers enabled on each library (Library → Manage → Image fetchers),
 so if a provider is disabled there, this plugin won't use it either.
 
+## Compatibility
+
+- **Required:** Jellyfin 12 (any 12.x) or Jellyfin 10.11. No other plugin is needed.
+- **Optional plugins:** none. It uses the image providers you already enabled on each library (TMDb, TheTVDB, MusicBrainz, AudioDB and others, whichever are installed), so install those plugins and enable them under the library's image fetchers if you want them used.
+- **Tested with:** Jellyfin 12.4 in Docker (the plugin loads and its settings page works). The 10.11 build is the same code built for .NET 9 and was not part of these tests.
+
+## Security
+
+- The plugin adds no web addresses of its own and shows nothing to people who aren't signed in.
+- It never replaces an image or metadata you already have, and skips locked items by default. Use **Dry run** first to see what it would touch.
+- Your library's item names and ids are sent to the image providers you enabled, the same as when Jellyfin fetches images itself; the plugin does not contact anything else.
+- It keeps a small history file with item ids and dates only (`attempts.json`) so it doesn't ask again every night.
+
 ## Build / release
 
 Requires the .NET 10 SDK (it also builds the .NET 9 target) and `zip`.
