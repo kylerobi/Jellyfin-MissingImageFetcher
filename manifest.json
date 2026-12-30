@@ -1,12 +1,20 @@
 [
   {
     "guid": "8f3c2a71-5d4e-4b9a-9c61-2e7f0a4d6b15",
-    "name": "Missing Primary Images",
+    "name": "Missing Image Fetcher",
     "description": "Scans your libraries for items that have no Primary image (poster, cover, thumbnail) and asks your enabled image providers to fetch one. Never replaces existing images or metadata.",
-    "overview": "Automatically fetch missing Primary images",
-    "owner": "jellyfin-plugin-missing-primary-images",
+    "overview": "Automatically fetches missing posters, covers and thumbnails",
+    "owner": "kylerobi",
     "category": "Metadata",
     "versions": [
+      {
+        "version": "12.0.0.1",
+        "changelog": "New name: Missing Primary Images is now called Missing Image Fetcher. Your settings are kept and the version with the old name is removed. The scheduled task is now called Fetch Missing Images, and the settings page offers to install Tabs and Menus if it is missing.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/kylerobi/Jellyfin-MissingImageFetcher/main/dist/MissingPrimaryImages_12.0.0.1_jellyfin-12.zip",
+        "checksum": "e80d093b53eb0e1d2fffef6502668095",
+        "timestamp": "2026-12-30T14:25:01Z"
+      },
       {
         "version": "12.0.0.0",
         "changelog": "First release for Jellyfin 12: finds items with no Primary image and asks Jellyfin's image providers to fetch one. Existing images are never replaced.",
@@ -14,6 +22,14 @@
         "sourceUrl": "https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-missing-primary-images/main/dist/MissingPrimaryImages_12.0.0.0_jellyfin-12.zip",
         "checksum": "15756310eec40729d537fa17bf825933",
         "timestamp": "2026-11-17T23:45:12Z"
+      },
+      {
+        "version": "10.11.0.1",
+        "changelog": "New name: Missing Primary Images is now called Missing Image Fetcher. Your settings are kept and the version with the old name is removed. The scheduled task is now called Fetch Missing Images, and the settings page offers to install Tabs and Menus if it is missing.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/kylerobi/Jellyfin-MissingImageFetcher/main/dist/MissingPrimaryImages_10.11.0.1_jellyfin-10.11.zip",
+        "checksum": "3b5e6590159a6821efd0dc271680cab4",
+        "timestamp": "2026-12-30T14:25:01Z"
       },
       {
         "version": "10.11.0.0",
