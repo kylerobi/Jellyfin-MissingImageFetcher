@@ -24,7 +24,7 @@ BUILDS=(
   "10.11|10.11.0|10.11.0.$N|10.11.0.0"
 )
 CHANGELOG="${CHANGELOG:-Initial release}"
-NAME="Missing Primary Images"
+NAME="Missing Image Fetcher"
 GUID="8f3c2a71-5d4e-4b9a-9c61-2e7f0a4d6b15"
 # Where Jellyfin downloads the zips from. Override for testing.
 BASE_URL="${BASE_URL:-https://raw.githubusercontent.com/kylerobi/Jellyfin-MissingImageFetcher/main/dist}"
@@ -48,8 +48,8 @@ for b in "${BUILDS[@]}"; do
   "description": "Scans your libraries for items without a Primary image and automatically fetches one.",
   "guid": "$GUID",
   "name": "$NAME",
-  "overview": "Automatically fetch missing Primary images",
-  "owner": "jellyfin-plugin-missing-primary-images",
+  "overview": "Automatically fetches missing posters, covers and thumbnails",
+  "owner": "kylerobi",
   "targetAbi": "$ABI",
   "timestamp": "$TS",
   "version": "$VER",
@@ -76,8 +76,8 @@ plugin = {
     "guid": guid,
     "name": name,
     "description": "Scans your libraries for items that have no Primary image (poster, cover, thumbnail) and asks your enabled image providers to fetch one. Never replaces existing images or metadata.",
-    "overview": "Automatically fetch missing Primary images",
-    "owner": "jellyfin-plugin-missing-primary-images",
+    "overview": "Automatically fetches missing posters, covers and thumbnails",
+    "owner": "kylerobi",
     "category": "Metadata",
     "versions": [],
 }
