@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Missing Primary Images</title>
+    <title>Missing Image Fetcher</title>
 </head>
 <body>
 <div id="MissingPrimaryConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
@@ -11,7 +11,7 @@
             <!-- Asks for the Tabs and Menus plugin when it isn't there. Same block in every plugin of the catalog; its source is
                  docs/needs-tabs-and-menus.html in jellyfin-plugin-tabs-and-menus. Paste it at the top of the settings page, inside
                  its content-primary element, and set data-plugin to the plugin's name. -->
-            <div class="needsTabsAndMenus" data-plugin="Missing Primary Images" role="status" hidden style="border:1px solid #096b48;border-radius:.6em;padding:1em 1.2em;margin:0 0 1.5em;background:rgba(9,107,72,.18);"></div>
+            <div class="needsTabsAndMenus" data-plugin="Missing Image Fetcher" role="status" hidden style="border:1px solid #096b48;border-radius:.6em;padding:1em 1.2em;margin:0 0 1.5em;background:rgba(9,107,72,.18);"></div>
             <script>
             (function () {
                 var id = 'fbacd0b6fd464a05b0a42045d6a135b0';
@@ -104,12 +104,12 @@
             </script>
             <form id="MissingPrimaryConfigForm">
                 <div class="sectionTitleContainer flex align-items-center">
-                    <h2 class="sectionTitle">Missing Primary Images</h2>
+                    <h2 class="sectionTitle">Missing Image Fetcher</h2>
                 </div>
                 <p>
                     Finds items with no Primary image (poster / thumbnail) and asks your enabled image
                     providers to fetch one. Existing images and metadata are never replaced.
-                    Run it from <b>Dashboard → Scheduled Tasks → Library → Fetch Missing Primary Images</b>.
+                    Run it from <b>Dashboard → Scheduled Tasks → Library → Fetch Missing Images</b>.
                 </p>
 
                 <h3>Item types to check</h3>

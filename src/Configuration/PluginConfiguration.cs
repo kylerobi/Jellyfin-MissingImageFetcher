@@ -3,7 +3,7 @@ using MediaBrowser.Model.Plugins;
 namespace Jellyfin.Plugin.MissingPrimaryImages.Configuration;
 
 /// <summary>
-/// Settings for the plugin, editable from Dashboard → Plugins → Missing Primary Images.
+/// Settings for the plugin, editable from Dashboard → Plugins → Missing Image Fetcher.
 /// </summary>
 public class PluginConfiguration : BasePluginConfiguration
 {

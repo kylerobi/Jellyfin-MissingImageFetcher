@@ -23,7 +23,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public static Plugin? Instance { get; private set; }
 
-    public override string Name => "Missing Primary Images";
+    public override string Name => "Missing Image Fetcher";
 
     public override Guid Id => Guid.Parse("8f3c2a71-5d4e-4b9a-9c61-2e7f0a4d6b15");
 

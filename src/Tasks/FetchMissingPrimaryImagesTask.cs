@@ -18,7 +18,7 @@ using Microsoft.Extensions.Logging;
 namespace Jellyfin.Plugin.MissingPrimaryImages.Tasks;
 
 /// <summary>
-/// Scheduled task: Dashboard → Scheduled Tasks → Library → "Fetch Missing Primary Images".
+/// Scheduled task: Dashboard → Scheduled Tasks → Library → "Fetch Missing Images".
 /// </summary>
 public class FetchMissingPrimaryImagesTask : IScheduledTask
 {
@@ -39,7 +39,7 @@ public class FetchMissingPrimaryImagesTask : IScheduledTask
         _logger = logger;
     }
 
-    public string Name => "Fetch Missing Primary Images";
+    public string Name => "Fetch Missing Images";
 
     public string Key => "MissingPrimaryImagesFetch";
 
@@ -160,7 +160,7 @@ public class FetchMissingPrimaryImagesTask : IScheduledTask
         }
 
         _logger.LogInformation(
-            "Missing Primary Images finished: {Fixed} fixed, {Still} still missing, {Errors} errors, {Deferred} deferred to a later run",
+            "Missing Image Fetcher finished: {Fixed} fixed, {Still} still missing, {Errors} errors, {Deferred} deferred to a later run",
             fixedCount,
             stillMissing,
             errors,
