@@ -43,6 +43,8 @@ from `dist/` into it (`..._jellyfin-12.zip` for any 12.x server, `..._jellyfin-1
 
 Then Dashboard → Plugins → **Missing Primary Images** to adjust settings.
 
+**Tabs and Menus:** Missing Primary Images is meant to run together with [Tabs and Menus](https://github.com/kylerobi/jellyfin-plugin-tabs-and-menus). If that plugin is missing, the settings page offers to install it; if you still have Custom Tabs, it offers to replace it and keeps your tabs and settings. Missing Primary Images works without it too.
+
 ## Use
 
 Dashboard → Scheduled Tasks → Library → **Fetch Missing Primary Images**.
